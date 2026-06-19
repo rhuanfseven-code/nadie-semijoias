@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Nadiè Semijoias — Semijoias, prata 925 e bijuterias selecionadas. Atendimento em Cuiabá e Várzea Grande."/>
+  <meta name="theme-color" content="#A6724E"/>
+  <meta property="og:title"       content="Nadiè Semijoias"/>
+  <meta property="og:description" content="Peças únicas para cada momento da sua vida."/>
+  <meta property="og:type"        content="website"/>
+  <title>Nadiè Semijoias</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/tokens.css"/>
+  <link rel="stylesheet" href="assets/css/base.css"/>
+  <link rel="stylesheet" href="assets/css/components.css"/>
+  <link rel="stylesheet" href="assets/css/site.css"/>
+
+  <style>
+    /* Inline critical overrides */
+    .nav-logo-img-placeholder {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--rose-d), var(--rose-l));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 18px; color: #fff;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ Loading ════════════════════════════════════════════════ -->
+<div id="site-loading" class="loading-overlay">
+  <div style="text-align:center">
+    <div class="loading-spinner"></div>
+    <div class="loading-logo">NADIÈ</div>
+  </div>
+</div>
+
+<!-- ══ Toast Container ════════════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ══ Navigation ════════════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Navegação principal">
+  <a class="nav-logo" onclick="showSection('home')" role="button" tabindex="0"
+     aria-label="Ir para início" onkeydown="if(event.key==='Enter')showSection('home')">
+    <img class="nav-logo-img logo-all" src="" alt="Nadiè Semijoias" id="nav-logo-img"
+         onerror="this.style.display='none'" style="display:none"/>
+    <div class="nav-brand">
+      <span class="nav-brand-name">Nadiè</span>
+      <span class="nav-brand-sub">Semijoias</span>
+    </div>
+  </a>
+
+  <div class="nav-center" id="nav-links" role="menubar">
+    <button class="nav-link active" data-s="home"     onclick="showSection('home')"     role="menuitem">Início</button>
+    <button class="nav-link"        data-s="catalog"  onclick="showSection('catalog')"  role="menuitem">Catálogo</button>
+    <button class="nav-link"        data-s="featured" onclick="showSection('featured')" role="menuitem">Destaques</button>
+    <button class="nav-link"        data-s="about"    onclick="showSection('about')"    role="menuitem">Sobre</button>
+  </div>
+
+  <div class="nav-right">
+    <button class="nav-icon" onclick="focusSearch(); showSection('catalog')" aria-label="Buscar">🔍</button>
+    <button class="nav-adm-btn" onclick="window.location.href='admin/'" aria-label="Área administrativa">⚙</button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  SECTION: HOME                                           -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="section-home">
+
+  <!-- Hero -->
+  <section id="hero" aria-label="Apresentação">
+    <div class="hero-bg"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-ring hero-ring-1"></div>
+    <div class="hero-ring hero-ring-2"></div>
+    <div class="hero-ring hero-ring-3"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text-col">
+        <div class="hero-tag">Coleção 2025</div>
+
+        <div class="hero-location">
+          <div class="hero-location-dot"></div>
+          <span id="hero-location-text">Cuiabá &amp; Várzea Grande</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span id="hero-title-text">Joias que <em>contam</em><br/>sua história</span>
+        </h1>
+
+        <p class="hero-sub" id="hero-sub-text">
+          Semijoias, prata 925 e bijuterias selecionadas com cuidado.
+          Peças únicas para cada momento da sua vida.
+        </p>
+
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="showSection('catalog')">
+            ✦ Ver Catálogo
+          </button>
+          <button class="btn btn-secondary" onclick="showSection('about')">
+            Conheça a Nadiè
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val" id="stat-total">0+</div>
+            <div class="hero-stat-lbl">Peças</div>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div>
+            <div class="hero-stat-val">100%</div>
+            <div class="hero-stat-lbl">Qualidade</div>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div>
+            <div class="hero-stat-val">★ 5.0</div>
+            <div class="hero-stat-lbl">Avaliação</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-img-col">
+        <div class="hero-logo-wrap">
+          <span class="hero-gem" style="top:10%;left:5%">💎</span>
+          <span class="hero-gem" style="top:20%;right:8%">✨</span>
+          <span class="hero-gem" style="bottom:15%;left:8%">💫</span>
+          <span class="hero-gem" style="bottom:25%;right:5%">🌟</span>
+          <img class="hero-logo-big logo-all" src="" alt="Nadiè Semijoias"
+               onerror="this.style.display='none'" style="display:none"/>
+          <div id="hero-logo-fallback"
+               style="font-family:var(--font-display);font-size:56px;font-weight:300;
+                      letter-spacing:8px;color:var(--rose-d);text-align:center;
+                      line-height:1.15;opacity:.18;pointer-events:none;user-select:none">
+            NADIÈ
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-inner">
+      <div class="marquee-track" id="marquee-track">
+        <span class="marquee-item">Semijoias</span>
+        <span class="marquee-item">Prata 925</span>
+        <span class="marquee-item">Bijuterias</span>
+        <span class="marquee-item">Anéis</span>
+        <span class="marquee-item">Colares</span>
+        <span class="marquee-item">Brincos</span>
+        <span class="marquee-item">Pulseiras</span>
+        <span class="marquee-item">Tornozeleiras</span>
+        <span class="marquee-item">Atendimento Personalizado</span>
+        <span class="marquee-item">Cuiabá · MT</span>
+        <!-- duplicated for infinite loop -->
+        <span class="marquee-item">Semijoias</span>
+        <span class="marquee-item">Prata 925</span>
+        <span class="marquee-item">Bijuterias</span>
+        <span class="marquee-item">Anéis</span>
+        <span class="marquee-item">Colares</span>
+        <span class="marquee-item">Brincos</span>
+        <span class="marquee-item">Pulseiras</span>
+        <span class="marquee-item">Tornozeleiras</span>
+        <span class="marquee-item">Atendimento Personalizado</span>
+        <span class="marquee-item">Cuiabá · MT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="section section-alt" aria-label="Categorias">
+    <div class="section-header">
+      <span class="section-eyebrow">✦ Explore</span>
+      <h2 class="section-title">Nossas Categorias</h2>
+      <div class="rose-line"></div>
+    </div>
+    <div class="cat-grid" id="cat-grid-dynamic">
+      <!-- Rendered dynamically from settings.categories -->
+      <div class="cat-card" onclick="filterAndGoToCatalog('Joias')">
+        <div class="cat-icon-wrap">💍</div>
+        <div class="cat-name">Joias</div>
+        <div class="cat-count" id="count-Joias">— peças</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="filterAndGoToCatalog('Semijoias')">
+        <div class="cat-icon-wrap">✨</div>
+        <div class="cat-name">Semijoias</div>
+        <div class="cat-count" id="count-Semijoias">— peças</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="filterAndGoToCatalog('Prata')">
+        <div class="cat-icon-wrap">🔘</div>
+        <div class="cat-name">Prata</div>
+        <div class="cat-count" id="count-Prata">— peças</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="filterAndGoToCatalog('Bijuterias')">
+        <div class="cat-icon-wrap">🌸</div>
+        <div class="cat-name">Bijuterias</div>
+        <div class="cat-count" id="count-Bijuterias">— peças</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured on Home -->
+  <section class="section" aria-label="Destaques">
+    <div class="section-header">
+      <span class="section-eyebrow">✦ Seleção Especial</span>
+      <h2 class="section-title">Peças em Destaque</h2>
+      <div class="rose-line"></div>
+      <p class="section-sub" style="margin-top:14px">
+        Selecionadas com cuidado para você.
+      </p>
+    </div>
+    <div class="featured-row" id="home-featured">
+      <!-- skeleton placeholders -->
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <button class="btn btn-secondary" onclick="showSection('featured')">
+        Ver todos os destaques →
+      </button>
+    </div>
+  </section>
+
+  <!-- About Strip -->
+  <div class="about-strip" aria-label="Sobre a Nadiè">
+    <img class="about-strip-logo logo-all" src="" alt="Nadiè" onerror="this.style.display='none'" style="display:none"/>
+    <h2 class="about-strip-title">
+      Cada peça conta<br/><em>uma história única</em>
+    </h2>
+    <p class="about-strip-text">
+      Nascida da paixão por beleza e elegância, a Nadiè Semijoias traz peças
+      cuidadosamente escolhidas para a mulher que valoriza estilo, qualidade e autenticidade.
+    </p>
+    <button class="btn btn-secondary" style="border-color:rgba(201,149,108,.4);color:var(--rose-l)"
+            onclick="showSection('catalog')">
+      Explorar Coleção
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="footer-top">
+      <div>
+        <img class="footer-logo logo-all" src="" alt="Nadiè Semijoias"
+             onerror="this.style.display='none'" style="display:none"/>
+        <p class="footer-tagline">
+          Semijoias, prata 925 e bijuterias selecionadas com cuidado.
+          Peças únicas para cada momento da sua vida.
+        </p>
+        <div style="display:flex;gap:14px">
+          <a id="social-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"
+             style="color:rgba(255,255,255,.35);font-size:18px;transition:color .2s"
+             onmouseover="this.style.color='#e4405f'" onmouseout="this.style.color='rgba(255,255,255,.35)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a id="social-fb" href="#" target="_blank" rel="noopener" aria-label="Facebook"
+             style="color:rgba(255,255,255,.35);font-size:18px;transition:color .2s"
+             onmouseover="this.style.color='#1877f2'" onmouseout="this.style.color='rgba(255,255,255,.35)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a id="social-tt" href="#" target="_blank" rel="noopener" aria-label="TikTok"
+             style="color:rgba(255,255,255,.35);font-size:18px;transition:color .2s"
+             onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.35)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navegação</div>
+        <div class="footer-links">
+          <button class="footer-link" onclick="showSection('home')">Início</button>
+          <button class="footer-link" onclick="showSection('catalog')">Catálogo</button>
+          <button class="footer-link" onclick="showSection('featured')">Destaques</button>
+          <button class="footer-link" onclick="showSection('about')">Sobre nós</button>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contato</div>
+        <div class="footer-links">
+          <a class="footer-link wa-link" href="https://wa.me/5565984640818" target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+          <span class="footer-link wa-phone-display">Carregando…</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Nadiè Semijoias. Todos os direitos reservados.</span>
+      <span class="footer-wa-line">
+        <span>📍</span>
+        <span id="footer-location">Cuiabá &amp; Várzea Grande · MT</span>
+      </span>
+    </div>
+  </footer>
+</div><!-- /section-home -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  SECTION: CATALOG                                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="section-catalog" class="hidden">
+  <div style="height:68px"></div><!-- nav spacer -->
+  <section class="section" aria-label="Catálogo de produtos">
+    <div class="section-header">
+      <span class="section-eyebrow">✦ Coleção Completa</span>
+      <h2 class="section-title">Catálogo</h2>
+      <div class="rose-line"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-cat="Todas" onclick="setCatFilter('Todas')">Todas</button>
+        <button class="filter-tab" data-cat="Joias"      onclick="setCatFilter('Joias')">Joias</button>
+        <button class="filter-tab" data-cat="Semijoias"  onclick="setCatFilter('Semijoias')">Semijoias</button>
+        <button class="filter-tab" data-cat="Prata"      onclick="setCatFilter('Prata')">Prata</button>
+        <button class="filter-tab" data-cat="Bijuterias" onclick="setCatFilter('Bijuterias')">Bijuterias</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="results-count" id="results-count"></span>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="catalog-search" type="search" placeholder="Buscar peça…"
+                 oninput="renderCatalog()" aria-label="Buscar produtos"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="products-grid" id="catalog-grid">
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+    </div>
+
+    <!-- Empty -->
+    <div id="catalog-empty" class="empty-state hidden">
+      <div class="empty-icon">🔍</div>
+      <p class="empty-text">Nenhuma peça encontrada.<br/>Tente outro filtro ou palavra-chave.</p>
+      <button class="btn btn-secondary btn-sm" onclick="setCatFilter('Todas');document.getElementById('catalog-search').value=''">
+        Limpar filtros
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer (catalog) -->
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="footer-bottom" style="max-width:1100px;margin:0 auto;padding:28px 0">
+      <span class="footer-copy">© 2025 Nadiè Semijoias. Todos os direitos reservados.</span>
+      <a class="wa-link footer-wa-line" href="https://wa.me/5565984640818" target="_blank" rel="noopener">
+        💬 <span class="wa-phone-display">WhatsApp</span>
+      </a>
+    </div>
+  </footer>
+</div><!-- /section-catalog -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  SECTION: FEATURED                                       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="section-featured" class="hidden">
+  <div style="height:68px"></div>
+  <section class="section" aria-label="Produtos em destaque">
+    <div class="section-header">
+      <span class="section-eyebrow">✦ Seleção Especial</span>
+      <h2 class="section-title">Destaques</h2>
+      <div class="rose-line"></div>
+      <p class="section-sub" style="margin-top:14px">
+        Nossas peças mais amadas, selecionadas especialmente para você.
+      </p>
+    </div>
+    <div class="featured-row" id="featured-grid"></div>
+    <div id="featured-empty" class="empty-state hidden">
+      <div class="empty-icon">⭐</div>
+      <p class="empty-text">Nenhum produto em destaque no momento.</p>
+      <button class="btn btn-secondary btn-sm" onclick="showSection('catalog')">
+        Ver catálogo completo
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="footer-bottom" style="max-width:1100px;margin:0 auto;padding:28px 0">
+      <span class="footer-copy">© 2025 Nadiè Semijoias.</span>
+      <a class="wa-link footer-wa-line" href="https://wa.me/5565984640818" target="_blank" rel="noopener">
+        💬 WhatsApp
+      </a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  SECTION: ABOUT                                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="section-about" class="hidden">
+  <div style="height:68px"></div>
+
+  <!-- About Hero -->
+  <section style="padding:80px 5% 60px;background:linear-gradient(160deg,var(--cream),var(--cream2));text-align:center" aria-label="Sobre a Nadiè">
+    <img class="logo-all" src="" alt="Nadiè" style="height:90px;width:auto;margin:0 auto 24px;display:none"
+         onerror="this.style.display='none'"/>
+    <span class="section-eyebrow">✦ Nossa História</span>
+    <h2 class="section-title">Sobre a Nadiè</h2>
+    <div class="rose-line" style="margin-bottom:24px"></div>
+    <p style="max-width:600px;margin:0 auto;font-size:14px;color:var(--dark3);line-height:1.9;letter-spacing:.3px">
+      Nascida da paixão por beleza e elegância, a Nadiè Semijoias traz peças
+      cuidadosamente escolhidas para a mulher que valoriza estilo, qualidade e autenticidade.
+      Cada peça da nossa coleção é selecionada com cuidado para refletir refinamento e personalidade.
+    </p>
+  </section>
+
+  <!-- Values -->
+  <section class="section" aria-label="Nossos valores">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;max-width:900px;margin:0 auto">
+      <div style="background:#fff;border:1px solid var(--cream2);padding:36px 28px;text-align:center">
+        <div style="font-size:32px;margin-bottom:14px">💎</div>
+        <div style="font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--dark);margin-bottom:8px">Qualidade</div>
+        <p style="font-size:12px;color:var(--dark3);line-height:1.75">Peças selecionadas com rigoroso controle de qualidade para durar e encantar.</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--cream2);padding:36px 28px;text-align:center">
+        <div style="font-size:32px;margin-bottom:14px">✨</div>
+        <div style="font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--dark);margin-bottom:8px">Elegância</div>
+        <p style="font-size:12px;color:var(--dark3);line-height:1.75">Design sofisticado que combina com qualquer ocasião, do casual ao formal.</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--cream2);padding:36px 28px;text-align:center">
+        <div style="font-size:32px;margin-bottom:14px">💝</div>
+        <div style="font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--dark);margin-bottom:8px">Atendimento</div>
+        <p style="font-size:12px;color:var(--dark3);line-height:1.75">Cuidado personalizado para que você encontre a peça perfeita para cada momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-strip" aria-label="Contato">
+    <h2 class="about-strip-title">Quer conhecer<br/><em>nossa coleção?</em></h2>
+    <p class="about-strip-text">
+      Fale conosco pelo WhatsApp ou explore o catálogo completo.
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary wa-link" href="https://wa.me/5565984640818?text=Olá!%20Quero%20conhecer%20a%20coleção%20Nadiè%20Semijoias"
+         target="_blank" rel="noopener">
+        💬 Falar no WhatsApp
+      </a>
+      <button class="btn btn-secondary" style="border-color:rgba(201,149,108,.4);color:var(--rose-l)"
+              onclick="showSection('catalog')">
+        Ver Catálogo
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="footer-bottom" style="max-width:1100px;margin:0 auto;padding:28px 0">
+      <span class="footer-copy">© 2025 Nadiè Semijoias. Todos os direitos reservados.</span>
+      <a class="wa-link footer-wa-line" href="https://wa.me/5565984640818" target="_blank" rel="noopener">
+        💬 WhatsApp
+      </a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  MODAL: Product Detail                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="modal-detail" class="modal-overlay hidden"
+     onclick="if(event.target===this)closeModal('modal-detail')"
+     role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="modal-box" style="max-width:800px">
+    <div class="modal-hd">
+      <h2 id="detail-title">Produto</h2>
+      <button class="modal-close" onclick="closeModal('modal-detail')" aria-label="Fechar">✕</button>
+    </div>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  MODAL: Purchase                                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="modal-purchase" class="modal-overlay hidden"
+     onclick="if(event.target===this)closeModal('modal-purchase')"
+     role="dialog" aria-modal="true" aria-label="Formulário de compra">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h2>Quero Comprar</h2>
+      <button class="modal-close" onclick="closeModal('modal-purchase')" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Product bar -->
+      <div class="purchase-product-bar" id="purchase-bar"></div>
+
+      <!-- Coupon -->
+      <div class="field-group">
+        <label class="field-label" for="p-coupon">Cupom de Desconto</label>
+        <div class="coupon-row">
+          <input class="field-input" id="p-coupon" placeholder="CÓDIGO" maxlength="20"
+                 style="text-transform:uppercase;letter-spacing:2px" autocomplete="off"/>
+          <button class="btn btn-secondary btn-sm" onclick="applyCoupon()">Aplicar</button>
+        </div>
+        <div id="coupon-feedback"></div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--cream2);margin:18px 0"/>
+
+      <!-- Customer info -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="field-group" style="grid-column:1/-1">
+          <label class="field-label" for="p-name">Nome Completo <span class="req">*</span></label>
+          <input class="field-input" id="p-name" maxlength="100" placeholder="Seu nome completo" autocomplete="name"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="p-phone">WhatsApp <span class="req">*</span></label>
+          <input class="field-input" id="p-phone" type="tel" placeholder="(65) 9 9999-9999"
+                 oninput="maskPhone(this)" maxlength="16" autocomplete="tel"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="p-city">Cidade <span class="req">*</span></label>
+          <input class="field-input" id="p-city" maxlength="80" placeholder="Sua cidade" autocomplete="address-level2"/>
+        </div>
+        <div class="field-group" style="grid-column:1/-1">
+          <label class="field-label" for="p-address">Endereço Completo <span class="req">*</span></label>
+          <input class="field-input" id="p-address" maxlength="200"
+                 placeholder="Rua, número, bairro, CEP" autocomplete="street-address"/>
+        </div>
+      </div>
+
+      <!-- Delivery -->
+      <div class="field-group">
+        <label class="field-label">Forma de Recebimento <span class="req">*</span></label>
+        <div class="radio-group">
+          <div class="radio-opt" id="opt-entrega" onclick="selDelivery('entrega')">
+            <input type="radio" name="delivery" id="r-entrega" value="entrega"/>
+            <label for="r-entrega"><span>🚚 Delivery</span></label>
+          </div>
+          <div class="radio-opt" id="opt-retirada" onclick="selDelivery('retirada')">
+            <input type="radio" name="delivery" id="r-retirada" value="retirada"/>
+            <label for="r-retirada"><span>🏪 Retirar na loja</span></label>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px"
+              onclick="sendWhatsApp()">
+        💬 Enviar Pedido via WhatsApp
+      </button>
+
+      <p style="font-size:10.5px;color:var(--dark3);text-align:center;margin-top:12px;line-height:1.6">
+        Ao continuar, você será redirecionado ao WhatsApp para confirmar o pedido.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WhatsApp Float ═════════════════════════════════════════ -->
+<button id="wa-float" aria-label="Falar no WhatsApp"
+        onclick="window.open('https://wa.me/5565984640818','_blank')">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</button>
+
+<!-- ══ Scripts ════════════════════════════════════════════════ -->
+<script type="module" src="assets/js/site.js"></script>
+
+<!-- Update social links after settings load -->
+<script>
+  // Patch social links from settings (called by site.js after load)
+  window.__applySocialLinks = function(links) {
+    if (links.instagram) {
+      const el = document.getElementById('social-ig');
+      if (el) { el.href = links.instagram; el.style.display = ''; }
+    }
+    if (links.facebook) {
+      const el = document.getElementById('social-fb');
+      if (el) { el.href = links.facebook; el.style.display = ''; }
+    }
+    if (links.tiktok) {
+      const el = document.getElementById('social-tt');
+      if (el) { el.href = links.tiktok; el.style.display = ''; }
+    }
+  };
+</script>
+</body>
+</html>

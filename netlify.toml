@@ -1,0 +1,62 @@
+# ═══════════════════════════════════════════════════════════════
+#  NADIÈ SEMIJOIAS — Netlify Configuration
+#  netlify.toml · v2.0
+# ═══════════════════════════════════════════════════════════════
+
+[build]
+  publish = "."
+  command = ""           # Static site — no build step needed
+
+# ── Security Headers ──────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options            = "DENY"
+    X-XSS-Protection           = "1; mode=block"
+    X-Content-Type-Options     = "nosniff"
+    Referrer-Policy            = "strict-origin-when-cross-origin"
+    Permissions-Policy         = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy    = """
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data: blob: https://firebasestorage.googleapis.com https://lh3.googleusercontent.com;
+      connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://firebasestorage.googleapis.com wss://*.firebaseio.com;
+      frame-src https://nadie-semijoias.firebaseapp.com;
+    """
+
+# ── Cache: Fonts & images long-lived ──────────────────────────
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+# ── Redirects ─────────────────────────────────────────────────
+[[redirects]]
+  from   = "/admin"
+  to     = "/admin/"
+  status = 301
+
+# Block direct access to firebase config folder (defense-in-depth)
+[[redirects]]
+  from   = "/firebase/*"
+  to     = "/404.html"
+  status = 404
+
+# SPA fallback for root (keeps sections working on direct load)
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+  conditions = {Role = ["editor", "admin"]}
