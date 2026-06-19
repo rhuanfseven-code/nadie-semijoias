@@ -1,0 +1,42 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ── Helpers ───────────────────────────────────────────────────────────
+    function isAdmin() {
+      return request.auth != null;
+    }
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    function maxSize(mb) {
+      return request.resource.size <= mb * 1024 * 1024;
+    }
+
+    // ── Product images (public read, admin upload) ─────────────────────────
+    match /products/{productId}/{imageFile} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage() && maxSize(5);
+      allow delete: if isAdmin();
+    }
+
+    // ── Logo (public read, admin upload) ──────────────────────────────────
+    match /logos/{filename} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage() && maxSize(2);
+      allow delete: if isAdmin();
+    }
+
+    // ── Banners (public read, admin upload) ───────────────────────────────
+    match /banners/{filename} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage() && maxSize(8);
+      allow delete: if isAdmin();
+    }
+
+    // ── Deny everything else ──────────────────────────────────────────────
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

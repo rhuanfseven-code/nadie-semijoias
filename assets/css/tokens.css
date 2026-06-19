@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════════════════
+   NADIÈ SEMIJOIAS — Design Tokens
+   tokens.css · v2.0
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Brand Palette ─────────────────────────────────────── */
+  --rose:        #C9956C;
+  --rose-l:      #E8C4AE;
+  --rose-d:      #A6724E;
+  --rose-deep:   #7A4F32;
+
+  --cream:       #FAF3EE;
+  --cream2:      #F4EAE2;
+  --cream3:      #ECD9CE;
+  --cream4:      #DBBFAF;
+
+  --dark:        #2C1810;
+  --dark2:       #4A2E20;
+  --dark3:       #7A5240;
+
+  --white:       #FFFFFF;
+  --green:       #2e7d5e;
+  --red:         #b03a2e;
+
+  /* ── Admin Dark Theme ──────────────────────────────────── */
+  --adm-bg:      #18100C;
+  --adm-bg2:     #211510;
+  --adm-bg3:     #2C1C14;
+  --adm-bg4:     #3A2418;
+  --adm-text:    #F0DDD0;
+  --adm-muted:   #9A7060;
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', system-ui, sans-serif;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  16px;
+  --sp-lg:  24px;
+  --sp-xl:  40px;
+  --sp-2xl: 64px;
+  --sp-3xl: 96px;
+
+  /* ── Border Radius ───────────────────────────────────────── */
+  --r-none: 0;
+  --r-sm:   2px;
+  --r-md:   4px;
+
+  /* ── Transitions ─────────────────────────────────────────── */
+  --t-fast:   0.15s ease;
+  --t-base:   0.25s ease;
+  --t-slow:   0.4s ease;
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-sm:  0 2px 8px rgba(44,24,16,.08);
+  --shadow-md:  0 8px 30px rgba(44,24,16,.12);
+  --shadow-lg:  0 20px 60px rgba(44,24,16,.18);
+  --shadow-xl:  0 40px 100px rgba(44,24,16,.28);
+  --shadow-rose: 0 8px 30px rgba(166,114,78,.25);
+}

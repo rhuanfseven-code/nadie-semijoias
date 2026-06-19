@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ──────────────────────────────────────────────────────────
+    function isAuth() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isAuth() && request.auth.token.email != null;
+    }
+    function validProduct() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 200
+          && d.code is string && d.code.size() > 0 && d.code.size() <= 50
+          && d.price is number && d.price > 0
+          && d.stock is int && d.stock >= 0
+          && d.category is string && d.category.size() > 0
+          && d.active is bool;
+    }
+
+    // ── Products (public read, admin write) ───────────────────────────────
+    match /products/{productId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create: if isAdmin() && validProduct();
+      allow update: if isAdmin() && validProduct();
+      allow delete: if isAdmin();
+    }
+
+    // ── Settings (public read, admin write) ───────────────────────────────
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Analytics (public increment only, admin full) ─────────────────────
+    match /analytics/{docId} {
+      allow read: if isAdmin();
+      allow update: if true
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['totalViews', 'totalOrders'])
+        && request.resource.data.totalViews >= resource.data.totalViews
+        && request.resource.data.totalOrders >= resource.data.totalOrders;
+      allow write: if isAdmin();
+    }
+
+    // ── Product analytics (views/orders per product) ──────────────────────
+    match /product_stats/{productId} {
+      allow read: if isAdmin();
+      allow update: if true
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['views', 'orders', 'updatedAt']);
+      allow create: if true;
+      allow delete: if isAdmin();
+    }
+
+    // ── Coupons (admin only) ──────────────────────────────────────────────
+    match /coupons/{couponId} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ── Audit log (admin read, write on any auth action) ──────────────────
+    match /audit_log/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false; // immutable logs
+    }
+
+    // ── Deny everything else ──────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
